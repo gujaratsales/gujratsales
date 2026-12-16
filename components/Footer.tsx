@@ -30,7 +30,7 @@ export default function Footer() {
             <p className="label text-muted">Contact</p>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li><a href="tel:+919876543210" className="link-underline">+91 98765 43210</a></li>
-              <li><a href="mailto:info@gujaratsales.com" className="link-underline">info@gujaratsales.com</a></li>
+              <li><a href="mailto:md@gujaratsales.org" className="link-underline">md@gujaratsales.org</a></li>
               <li className="text-muted">Ahmedabad, Gujarat</li>
             </ul>
           </div>

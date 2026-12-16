@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import Icon from "./Icon";
 
@@ -26,12 +27,9 @@ export function PageHero({ title, subtitle, image, kicker }: { title: string; su
           <p className="mt-6 max-w-md text-lg text-muted">{subtitle}</p>
         </div>
         <div className="lg:col-span-6">
-          <div
-            className="relative grain aspect-[16/10] overflow-hidden rounded-sm bg-brand-100 bg-cover bg-center"
-            style={{ backgroundImage: `url(${image})` }}
-            role="img"
-            aria-label={title}
-          />
+          <div className="relative grain aspect-[16/10] overflow-hidden rounded-sm bg-brand-100">
+            <Image src={image} alt={title} fill preload sizes="(min-width: 1280px) 616px, (min-width: 1024px) 50vw, 100vw" className="object-cover" />
+          </div>
         </div>
       </Container>
     </section>

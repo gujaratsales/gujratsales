@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import { IMG, Container, CtaBand, SectionTitle, Button } from "@/components/ui";
@@ -26,7 +27,7 @@ export default function Home() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden bg-brand-900 text-white min-h-[100svh] flex">
-        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${IMG.farm})` }} />
+        <Image src={IMG.farm} alt="" fill preload sizes="100vw" className="object-cover" />
         {/* Readability scrims: dark on the text side and at the bottom */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#0b2414]/95 via-[#0b2414]/75 to-[#0b2414]/25" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0b2414] via-transparent to-[#0b2414]/40" />
@@ -105,9 +106,12 @@ export default function Home() {
             {offerings.map((o) => (
               <Link key={o.title} href={o.href} className="group block">
                 <div className="relative overflow-hidden rounded-sm aspect-[4/5] bg-brand-100">
-                  <div
-                    className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-[1.04]"
-                    style={{ backgroundImage: `url(${o.img})` }}
+                  <Image
+                    src={o.img}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, 100vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                   />
                   <span className="absolute left-4 top-4 rounded-full bg-paper/95 px-3 py-1 text-xs font-semibold text-brand-900">{o.tag}</span>
                 </div>

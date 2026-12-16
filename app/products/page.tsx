@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { IMG, PageHero, Container, CtaBand } from "@/components/ui";
 
@@ -42,7 +43,9 @@ export default function ProductsPage() {
             <div className="lg:col-span-9 grid gap-10 sm:grid-cols-2">
               {c.items.map((p) => (
                 <article key={p.name}>
-                  <div className="aspect-[4/3] rounded-sm bg-cover bg-center" style={{ backgroundColor: p.color, backgroundImage: `url(${p.img})` }} />
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-sm" style={{ backgroundColor: p.color }}>
+                    <Image src={p.img} alt={p.name} fill sizes="(min-width: 1280px) 420px, (min-width: 640px) 45vw, 100vw" className="object-cover" />
+                  </div>
                   <h3 className="mt-5 font-display text-2xl text-brand-900">{p.name}</h3>
                   <p className="mt-2 text-muted">{p.desc}</p>
                   <Link href="/contact" className="mt-4 inline-block link-underline font-semibold text-brand-800">

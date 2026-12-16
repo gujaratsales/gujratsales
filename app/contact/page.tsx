@@ -19,7 +19,7 @@ export default function ContactPage() {
           <dl className="mt-12 border-t border-line">
             {[
               { k: "Phone", v: "+91 98765 43210", href: "tel:+919876543210" },
-              { k: "Email", v: "info@gujaratsales.com", href: "mailto:info@gujaratsales.com" },
+              { k: "Email", v: "md@gujaratsales.org", href: "mailto:md@gujaratsales.org" },
               { k: "Office", v: "Ahmedabad, Gujarat", href: undefined },
             ].map((c) => (
               <div key={c.k} className="flex items-baseline justify-between gap-4 border-b border-line py-5">
