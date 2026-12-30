@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Icon from "@/components/Icon";
-import { IMG, PageHero, Container, CtaBand } from "@/components/ui";
+import { PageHero, Container, CtaBand } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Services & Solutions" };
 
 const services = [
   { title: "Napier & Organic Farming", text: "Planting material, farm guidance and organic inputs for high-yield cultivation.", target: "Farmers, FPOs, landholders", href: "/agriculture" },
   { title: "Animal Feed & Fodder", text: "Nutritious Napier-based green fodder and feed pellets for dairies and livestock.", target: "Dairies, gaushalas, feed traders", href: "/products" },
-  { title: "Biomass & Bioenergy", text: "Biomass pellets and feedstock supply for boilers and bioenergy projects.", target: "Industries, CBG & energy plants", href: "/products" },
-  { title: "Food Dehydration", text: "Heat-pump and freeze-drying for fruits, vegetables, spices and herbs.", target: "Food processors, agri entrepreneurs", href: "/food-processing" },
+  { title: "Biomass & Bio Fuel", text: "Napier bio pellets and feedstock supply for boilers and bioenergy projects.", target: "Industries & energy plants", href: "/agriculture" },
+  { title: "Bio-CBG Plant Projects", text: "3 TPD Bio-CBG plants with Napier feedstock grown in company scope. ROI in 2–3 years.", target: "Investors, industries, fuel retailers", href: "/bio-cbg" },
+  { title: "EBC Bio-Composting Units (CSR)", text: "Effective Bio Composting units that turn gobar and organic waste into cooking gas and liquid organic fertiliser.", target: "Gaushalas, CSR programmes, farms", href: "/agriculture" },
+  { title: "Food Dehydration", text: "Heat-pump dryers and vacuum freeze dryers from 20 kg to 5,000 kg input, plus sales & marketing strategies.", target: "Food processors, agri entrepreneurs", href: "/food-processing" },
   { title: "Machinery & Plant Solutions", text: "Dehydrators, freeze-dryers and complete processing plant setup.", target: "Factories & investors", href: "/machinery" },
   { title: "Project & Market Linkages", text: "Project coordination and buyer connections with brands, distributors and exporters.", target: "Producers & brands", href: "/contact" },
-  { title: "Value-Added Products", text: "Fruit & vegetable powders, dried snacks and food ingredients for B2B supply.", target: "Food brands, HoReCa, exporters", href: "/products" },
+  { title: "Value-Added Products", text: "5D health powders, dehydrated and freeze-dried foods for B2B supply.", target: "Food brands, HoReCa, exporters", href: "/products" },
 ];
 
 export default function ServicesPage() {
@@ -20,9 +22,9 @@ export default function ServicesPage() {
     <>
       <PageHero
         kicker="Services & solutions"
-        title="Seven verticals, one partner."
+        title="Every vertical, one partner."
         subtitle="End-to-end support from cultivation to market development."
-        image={IMG.crops}
+        image="/images/dehydration/dryer-chamber.jpg"
       />
       <Container className="py-16 md:py-24">
         <ol className="border-t border-ink/80">

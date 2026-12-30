@@ -57,9 +57,14 @@ Put it behind HTTPS (nginx, Caddy or the platform's proxy). The site sends an HS
 - **SEO:** sets `metadataBase`, per-page canonical URLs and Open Graph and Twitter cards. Includes a generated `sitemap.xml` and `robots.txt`, a small favicon and Apple touch icon, and a 1200×630 social preview image (`app/opengraph-image.jpg`).
 - **Security headers:** HSTS, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` and `Permissions-Policy`, plus a hidden `X-Powered-By` header (configured in `next.config.ts`).
 
+## Content
+
+- Contact details (phones, emails, address, GSTIN) live in `lib/site.ts`. Edit them there and every page updates.
+- Spec tables, product lists and Bio-CBG figures live in `lib/content.ts`.
+- Photos are in `public/images/`, and the dehydrator video is in `public/videos/`.
+- The client's raw material (PDFs, the original video, zips) is kept in `client-assets/`. That folder is git-ignored and never deployed.
+
 ## Before going live
 
-- Replace the placeholder phone number `+91 98765 43210` in `components/Header.tsx`, `components/Footer.tsx`, `components/ui.tsx` and `app/contact/page.tsx`.
-- Make sure `md@gujaratsales.org` can receive email (the domain needs email hosting and an MX record).
-- Replace the Unsplash placeholder photos with your own.
-- Verify your sending domain in Resend.
+- Replace the remaining Unsplash placeholder photos (hero and a few product cards) with your own.
+- Make sure `md@gujaratsales.org` receives email.

@@ -17,9 +17,34 @@ const chain = [
 ];
 
 const offerings = [
-  { img: IMG.grass, tag: "Agriculture", title: "Napier & organic farming", text: "High-yield Bajwa-6 Napier, farm development and organic soil solutions.", href: "/agriculture" },
-  { img: IMG.spices, tag: "Food processing", title: "Food dehydration", text: "Heat-pump and freeze-drying for fruits, vegetables, spices and herbs.", href: "/food-processing" },
-  { img: IMG.factory, tag: "Industrial", title: "Machinery & plants", text: "Dehydrators, freeze-dryers and complete plant setup with project support.", href: "/machinery" },
+  { img: "/images/agri/napier-field.jpg", tag: "Agriculture", title: "Napier Green Grass", text: "Bajwa-6 Super Napier for fodder, silage, pashu aahar and bio-fuel, earning ₹5–10 lakh per acre a year.", href: "/agriculture" },
+  { img: "/images/dehydration/carrot-trolley.jpg", tag: "Food processing", title: "Food dehydration", text: "Heat-pump dryers and vacuum freeze dryers from 20 kg to 5,000 kg input.", href: "/food-processing" },
+  { img: "/images/agri/ebc-unit.jpg", tag: "Bioenergy", title: "Bio-CBG & EBC units", text: "3 TPD Bio-CBG plants and Effective Bio Composting units for gas and organic fertiliser.", href: "/bio-cbg" },
+  { img: "/images/dehydration/dryer-installed.jpg", tag: "Industrial", title: "Machinery & projects", text: "Plant setup, project support and the Acharya Agriculture Sanhita Project.", href: "/machinery" },
+];
+
+const shanti = [
+  {
+    n: "01",
+    title: "Aarthik Shanti",
+    sub: "Global Economic Peace Project",
+    text: "Global bio-mass products: animal food, silage, fodder pellets, boiler bio-pellets, electricity generation, organic liquid fertiliser, Bio-CBG and carbon credits.",
+    href: "/agriculture",
+  },
+  {
+    n: "02",
+    title: "Sharirik Shanti",
+    sub: "Global Health Peace Project",
+    text: "Heat-pump food dehydration, vacuum freeze dryers and five signature health powders made from natural-farming produce.",
+    href: "/food-processing",
+  },
+  {
+    n: "03",
+    title: "Manshik Shanti",
+    sub: "Global Mental Peace Project",
+    text: "Nakshatra Van: 27 nakshatra trees planted with the right nakshatra, chaughadiya and shlokas, alongside natural farming and Bajwa-6 cultivation.",
+    href: "/machinery#nakshatra-van",
+  },
 ];
 
 export default function Home() {
@@ -100,9 +125,9 @@ export default function Home() {
         <Container>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <SectionTitle eyebrow="Key offerings" title="What we do for your business" />
-            <Link href="/services" className="link-underline font-semibold text-brand-800 shrink-0">All 7 services →</Link>
+            <Link href="/services" className="link-underline font-semibold text-brand-800 shrink-0">All services →</Link>
           </div>
-          <div className="mt-14 grid gap-10 md:grid-cols-3">
+          <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {offerings.map((o) => (
               <Link key={o.title} href={o.href} className="group block">
                 <div className="relative overflow-hidden rounded-sm aspect-[4/5] bg-brand-100">
@@ -110,7 +135,7 @@ export default function Home() {
                     src={o.img}
                     alt=""
                     fill
-                    sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, 100vw"
+                    sizes="(min-width: 1280px) 300px, (min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                   />
                   <span className="absolute left-4 top-4 rounded-full bg-paper/95 px-3 py-1 text-xs font-semibold text-brand-900">{o.tag}</span>
@@ -123,6 +148,37 @@ export default function Home() {
               </Link>
             ))}
           </div>
+        </Container>
+      </section>
+
+      {/* Three peace projects */}
+      <section className="bg-brand-900 text-white py-24 md:py-32 relative grain overflow-hidden">
+        <Container className="relative">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <p className="label text-lime">॥ वसुधैव कुटुम्बकम् ॥ · The world is one family</p>
+              <h2 className="font-display mt-4 text-3xl md:text-5xl leading-[1.05]">Three dimensions of shanti.</h2>
+            </div>
+            <p className="lg:col-span-5 text-lg text-white/70">
+              Aarthik, sharirik and manshik shanti: our projects for farmers&apos; income, a healthy India and the Viksit Bharat
+              economy, in support of the National Natural Farming Mission.
+            </p>
+          </div>
+          <ol className="mt-16 grid gap-px bg-white/15 border border-white/15 lg:grid-cols-3">
+            {shanti.map((p) => (
+              <li key={p.title} className="bg-brand-900">
+                <Link href={p.href} className="group flex h-full flex-col p-8 md:p-10 hover:bg-white/5 transition-colors">
+                  <span className="font-display text-sm text-lime">{p.n}</span>
+                  <h3 className="mt-6 font-display text-3xl">{p.title}</h3>
+                  <p className="mt-1 text-sm text-white/60">{p.sub}</p>
+                  <p className="mt-6 text-white/80">{p.text}</p>
+                  <span className="mt-auto pt-8 inline-flex items-center gap-2 text-sm font-semibold text-lime">
+                    Learn more <Icon name="arrow" className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ol>
         </Container>
       </section>
 

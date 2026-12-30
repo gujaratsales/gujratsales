@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { IMG, PageHero, Container, CtaBand } from "@/components/ui";
+import { PageHero, Container, CtaBand } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Products" };
 
@@ -9,17 +9,28 @@ const u = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=cro
 
 const categories = [
   {
-    name: "Dehydrated & value-added",
+    name: "Green Grass products",
     items: [
-      { name: "Fruit & Vegetable Powders", desc: "Tomato, beetroot, onion, mango and more, for food brands & HoReCa.", img: u("photo-1596040033229-a9821ebd058d"), color: "#e4782c" },
-      { name: "Dried Snacks & Ingredients", desc: "Crispy dehydrated fruit chips and ready-to-use ingredients.", img: u("photo-1599599810769-bcde5a160d32"), color: "#d9a441" },
+      { name: "Green Grass Fodder", desc: "Fresh Bajwa-6 Super Napier for daily animal feeding in dairies and gaushalas.", img: "/images/agri/napier-field.jpg", color: "#4c8c2b" },
+      { name: "Silage Grass", desc: "Fermented Napier silage for year-round animal feeding.", img: u("photo-1574323347407-f5e1ad6d020b"), color: "#6f8f2b" },
+      { name: "Solid Animal Fodder (Pashu Aahar)", desc: "Napier-based fodder pellets and pashu aahar inputs for livestock.", img: u("photo-1464226184884-fa280b87c399"), color: "#8a6a2b" },
+      { name: "Bio Pellets for Boilers", desc: "Biomass fuel pellets for industrial and process boilers.", img: u("photo-1611270629569-8b357cb88da9"), color: "#6b4226" },
     ],
   },
   {
-    name: "Feed & biomass",
+    name: "5D health powders",
     items: [
-      { name: "Biomass Pellets", desc: "High-calorific pellets for boilers and bioenergy applications.", img: u("photo-1611270629569-8b357cb88da9"), color: "#6b4226" },
-      { name: "Animal Feed Pellets", desc: "Napier-based nutritious feed for dairy and livestock.", img: u("photo-1574323347407-f5e1ad6d020b"), color: "#4c8c2b" },
+      { name: "Mix Green Leaves Vegetable Powder", desc: "Dried leafy greens rich in vitamins and minerals, for soups, sauces and smoothies.", img: "/images/dehydration/greens-tray.jpg", color: "#3f7a2a" },
+      { name: "Mix Vegetables Powder", desc: "A convenient way to add vegetables to curries, stews and baked goods.", img: "/images/dehydration/carrot-trays.jpg", color: "#e4782c" },
+      { name: "Fruits Powder and Sweet & Fruits Powder", desc: "Concentrated fruit powders that also work as a natural sweetener.", img: "/images/dehydration/banana-tray.jpg", color: "#d9a441" },
+      { name: "Kandmul Powder", desc: "Root vegetable and tuber powder for soups, gravies and doughs.", img: "/images/projects/vegetables.jpg", color: "#8a5a2b" },
+    ],
+  },
+  {
+    name: "Dehydrated & freeze-dried",
+    items: [
+      { name: "Dehydrated Fruits & Vegetables", desc: "Heat-pump dried produce for food brands, HoReCa and exporters.", img: "/images/dehydration/carrot-trolley.jpg", color: "#e4782c" },
+      { name: "Freeze-Dried Foods", desc: "Fruits, vegetables, dairy, paneer and ready meals with near-fresh taste and long shelf life.", img: "/images/dehydration/freeze-dryer.jpg", color: "#cfd6d2" },
     ],
   },
 ];
@@ -30,8 +41,8 @@ export default function ProductsPage() {
       <PageHero
         kicker="Products"
         title="Made from what we grow."
-        subtitle="Dehydrated ingredients, feed solutions and biomass products for B2B markets."
-        image={IMG.spices}
+        subtitle="Green Grass feed and fuel, 5D health powders, and dehydrated and freeze-dried foods for B2B markets."
+        image="/images/dehydration/carrot-trays.jpg"
       />
       <Container className="py-16 md:py-24 space-y-20">
         {categories.map((c, ci) => (

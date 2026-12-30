@@ -4,11 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Logo from "./Logo";
+import { PRIMARY_PHONE } from "@/lib/site";
 
 const navLinks = [
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
   { href: "/products", label: "Products" },
+  { href: "/bio-cbg", label: "Bio-CBG" },
   { href: "/machinery", label: "Projects" },
   { href: "/contact", label: "Contact" },
 ];
@@ -95,13 +97,13 @@ export default function Header() {
           {/* Right: actions */}
           <div className="justify-self-end flex items-center gap-5 fade-down" style={{ animationDelay: "700ms" }}>
             <a
-              href="tel:+919876543210"
+              href={`tel:${PRIMARY_PHONE.tel}`}
               className="phone-pulse hidden lg:inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-brand-900 shadow-sm ring-1 ring-black/5 transition-colors hover:bg-lime"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
                 <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z" />
               </svg>
-              +91 98765 43210
+              {PRIMARY_PHONE.label}
             </a>
             <button
               className={`lg:hidden -mr-2 p-2 ${transparent ? "text-white" : "text-brand-900"}`}
@@ -124,8 +126,8 @@ export default function Header() {
                 <span className="font-display text-2xl text-brand-900">{l.label}</span>
               </Link>
             ))}
-            <a href="tel:+919876543210" className="mt-5 block rounded-full bg-white px-4 py-3 text-center font-semibold text-brand-900 ring-1 ring-black/5">
-              +91 98765 43210
+            <a href={`tel:${PRIMARY_PHONE.tel}`} className="mt-5 block rounded-full bg-white px-4 py-3 text-center font-semibold text-brand-900 ring-1 ring-black/5">
+              {PRIMARY_PHONE.label}
             </a>
           </nav>
         )}

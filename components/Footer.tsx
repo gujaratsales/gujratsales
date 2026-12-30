@@ -1,10 +1,11 @@
 import Link from "next/link";
 import Logo from "./Logo";
 import Reveal, { BackToTop } from "./Reveal";
+import { CONTACT } from "@/lib/site";
 
 const cols = [
   { h: "Company", links: [["/about", "About"], ["/services", "Services"], ["/products", "Products"], ["/contact", "Contact"]] },
-  { h: "Solutions", links: [["/agriculture", "Napier & Organic Farming"], ["/food-processing", "Food Dehydration"], ["/machinery", "Machinery & Plants"]] },
+  { h: "Solutions", links: [["/agriculture", "Napier & Organic Farming"], ["/food-processing", "Food Dehydration"], ["/bio-cbg", "Bio-CBG Plants"], ["/machinery", "Machinery & Sanhita Project"]] },
 ];
 
 export default function Footer() {
@@ -14,7 +15,7 @@ export default function Footer() {
         <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-4">
           <div className="reveal-item" style={{ transitionDelay: "350ms" }}>
             <Logo />
-            <p className="mt-4 text-sm text-muted max-w-xs">B2B solutions in agriculture, food processing and industrial technology. Ahmedabad, Gujarat.</p>
+            <p className="mt-4 text-sm text-muted max-w-xs">One-stop solutions for Napier &amp; biomass, food dehydration technology and Bio-CBG projects. Ahmedabad, Gujarat.</p>
           </div>
           {cols.map((c, i) => (
             <div key={c.h} className="reveal-item" style={{ transitionDelay: `${450 + i * 100}ms` }}>
@@ -29,14 +30,18 @@ export default function Footer() {
           <div className="reveal-item" style={{ transitionDelay: "650ms" }}>
             <p className="label text-muted">Contact</p>
             <ul className="mt-4 space-y-2.5 text-sm">
-              <li><a href="tel:+919876543210" className="link-underline">+91 98765 43210</a></li>
-              <li><a href="mailto:md@gujaratsales.org" className="link-underline">md@gujaratsales.org</a></li>
-              <li className="text-muted">Ahmedabad, Gujarat</li>
+              {CONTACT.phones.map((p) => (
+                <li key={p.tel}><a href={`tel:${p.tel}`} className="link-underline">{p.label}</a></li>
+              ))}
+              {CONTACT.emails.map((e) => (
+                <li key={e}><a href={`mailto:${e}`} className="link-underline break-all">{e}</a></li>
+              ))}
+              <li className="text-muted">{CONTACT.address.lines.join(" ")}</li>
             </ul>
           </div>
         </div>
         <div className="reveal-item mt-14 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-muted" style={{ transitionDelay: "750ms" }}>
-          <span>© 2026 Gujarat Sales</span>
+          <span>© 2026 Gujarat Sales · GSTIN {CONTACT.gstin}</span>
         </div>
       </Reveal>
       <BackToTop />

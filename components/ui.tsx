@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Icon from "./Icon";
+import { PRIMARY_PHONE } from "@/lib/site";
 
 // Placeholder photography — swap for your own images in /public when ready.
 export const IMG = {
@@ -121,7 +122,7 @@ export function CtaBand({
         </div>
         <div className="lg:col-span-4 flex flex-col gap-4 lg:items-end">
           <Button href="/contact" variant="lime">Send an enquiry</Button>
-          <a href="tel:+919876543210" className="text-white/70 hover:text-white text-sm">or call +91 98765 43210</a>
+          <a href={`tel:${PRIMARY_PHONE.tel}`} className="text-white/70 hover:text-white text-sm">or call {PRIMARY_PHONE.label}</a>
         </div>
       </Container>
     </section>
@@ -161,5 +162,57 @@ export function ServiceDetail({
         </div>
       </aside>
     </Container>
+  );
+}
+
+/** Wide technical table that scrolls sideways on small screens; first column stays visible. */
+export function SpecTable({ head, rows, caption, note }: { head: string[]; rows: string[][]; caption: string; note?: string }) {
+  return (
+    <figure>
+      <div className="overflow-x-auto rounded-sm border border-line bg-paper" tabIndex={0} role="region" aria-label={caption}>
+        <table className="w-full min-w-[56rem] text-sm">
+          <caption className="sr-only">{caption}</caption>
+          <thead>
+            <tr className="bg-brand-900 text-white text-left">
+              {head.map((h, i) => (
+                <th key={h} scope="col" className={`px-3 py-3 font-semibold whitespace-nowrap ${i === 0 ? "sticky left-0 bg-brand-900" : ""}`}>{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r[0]} className="border-t border-line odd:bg-paper even:bg-paper-2">
+                {r.map((c, i) =>
+                  i === 0 ? (
+                    <th key={i} scope="row" className="sticky left-0 bg-inherit px-3 py-2.5 text-left font-semibold text-brand-900 whitespace-nowrap">{c}</th>
+                  ) : (
+                    <td key={i} className="px-3 py-2.5 text-ink/80 whitespace-nowrap">{c}</td>
+                  )
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {note && <figcaption className="mt-3 text-sm text-muted">{note}</figcaption>}
+    </figure>
+  );
+}
+
+/** Simple photo grid using next/image. */
+export function Gallery({ items, className = "" }: { items: { src: string; alt: string; caption?: string }[]; className?: string }) {
+  return (
+    <ul className={`grid gap-4 grid-cols-2 md:grid-cols-3 ${className}`}>
+      {items.map((it) => (
+        <li key={it.src}>
+          <figure>
+            <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-brand-100">
+              <Image src={it.src} alt={it.alt} fill sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, 50vw" className="object-cover" />
+            </div>
+            {it.caption && <figcaption className="mt-2 text-sm text-muted">{it.caption}</figcaption>}
+          </figure>
+        </li>
+      ))}
+    </ul>
   );
 }

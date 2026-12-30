@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui";
+import { CONTACT, WHATSAPP_URL } from "@/lib/site";
 import EnquiryForm from "./EnquiryForm";
 
 export const metadata: Metadata = { title: "Contact Us" };
@@ -17,18 +18,26 @@ export default function ContactPage() {
             Your project, sourcing or plant requirement. Every enquiry gets a reply within 24 hours.
           </p>
           <dl className="mt-12 border-t border-line">
-            {[
-              { k: "Phone", v: "+91 98765 43210", href: "tel:+919876543210" },
-              { k: "Email", v: "md@gujaratsales.org", href: "mailto:md@gujaratsales.org" },
-              { k: "Office", v: "Ahmedabad, Gujarat", href: undefined },
-            ].map((c) => (
-              <div key={c.k} className="flex items-baseline justify-between gap-4 border-b border-line py-5">
-                <dt className="label text-muted">{c.k}</dt>
-                <dd className="font-display text-xl text-brand-900">
-                  {c.href ? <a href={c.href} className="link-underline">{c.v}</a> : c.v}
-                </dd>
-              </div>
-            ))}
+            <Row k="Contact person">{CONTACT.person}</Row>
+            <Row k="Phone">
+              {CONTACT.phones.map((p) => (
+                <a key={p.tel} href={`tel:${p.tel}`} className="link-underline block">{p.label}</a>
+              ))}
+            </Row>
+            <Row k="WhatsApp">
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="link-underline">Chat on WhatsApp</a>
+            </Row>
+            <Row k="Email">
+              {CONTACT.emails.map((e) => (
+                <a key={e} href={`mailto:${e}`} className="link-underline block break-all">{e}</a>
+              ))}
+            </Row>
+            <Row k="Office">
+              {CONTACT.address.lines.map((l) => (
+                <span key={l} className="block">{l}</span>
+              ))}
+            </Row>
+            <Row k="GSTIN">{CONTACT.gstin}</Row>
           </dl>
         </div>
         <div className="lg:col-span-7">
@@ -37,12 +46,21 @@ export default function ContactPage() {
       </Container>
       <Container className="pb-24">
         <iframe
-          title="Gujarat Sales location"
-          src="https://www.google.com/maps?q=Ahmedabad,Gujarat&output=embed"
+          title="Gujarat Sales office location"
+          src={`https://www.google.com/maps?q=${encodeURIComponent(CONTACT.address.mapQuery)}&output=embed`}
           className="w-full h-80 rounded-sm border border-line grayscale-[60%]"
           loading="lazy"
         />
       </Container>
     </>
+  );
+}
+
+function Row({ k, children }: { k: string; children: React.ReactNode }) {
+  return (
+    <div className="flex items-baseline justify-between gap-6 border-b border-line py-5">
+      <dt className="label text-muted shrink-0">{k}</dt>
+      <dd className="font-display text-lg md:text-xl text-brand-900 text-right">{children}</dd>
+    </div>
   );
 }
